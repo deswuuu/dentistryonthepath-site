@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentistry on the Path — Dr. Yolanda Cruz &mdash; Downtown Toronto</title>
+<meta name="description" content="Dentistry on the Path, led by Dr. Yolanda Cruz DDS, offers family, cosmetic, TMJ, implant, and laser dentistry in downtown Toronto's PATH at 390 Bay St. Accepting new patients and CDCP. Call (416) 595-5490.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- OPTION A ← ACTIVE -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette */
+  --cream:      #FAF8F5;
+  --cream-deep: #F3F0EB;
+  --white:      #FFFFFF;
+  --blue:       var(--brand-primary);
+  --blue-soft:  var(--brand-primary-soft);
+  --stone:      #C8C0B4;
+  --ink:        #1C1916;
+  --body-txt:   #5A534C;
+  --light-txt:  #9E9590;
+
+  --brand-primary:      #2A6098;
+  --brand-primary-soft: #E4EDF5;
+
+  /* OPTION A — Cormorant Garamond + Jost */
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Jost', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-body); background: var(--cream); color: var(--ink); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+/* BUTTONS */
+.btn-primary { display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s; }
+.btn-primary:hover { background:#1e4d78;transform:translateY(-1px); }
+.btn-outline-dark { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);cursor:pointer;transition:all .2s; }
+.btn-outline-dark:hover { background:var(--ink);color:#fff; }
+.btn-outline-light { display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);cursor:pointer;transition:all .2s; }
+.btn-outline-light:hover { background:rgba(255,255,255,.1);border-color:#fff; }
+.btn-stone { display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:12px 27px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--stone);cursor:pointer;transition:all .2s; }
+.btn-stone:hover { border-color:var(--ink); }
+.btn-cream { display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);padding:13px 28px;border-radius:3px;font-family:var(--ff-body);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s; }
+.btn-cream:hover { background:#fff; }
+
+/* HEADER */
+header { position:sticky;top:0;z-index:100;background:rgba(250,248,245,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--stone); }
+.header-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:72px; }
+.logo-wrap { display:flex;align-items:center;gap:12px; }
+.logo-text { display:flex;flex-direction:column;line-height:1; }
+.logo-main { font-family:var(--ff-display);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:.03em; }
+.logo-sub-text { font-family:var(--ff-body);font-size:9px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--light-txt);margin-top:4px; }
+nav { display:flex;gap:30px; }
+nav a { font-family:var(--ff-body);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--body-txt);transition:color .2s; }
+nav a:hover { color:var(--ink); }
+.header-actions { display:flex;align-items:center;gap:16px; }
+.header-phone { font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--blue); }
+.hamburger { display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none; }
+.hamburger span { display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px; }
+
+/* HERO */
+.hero { position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center; }
+.hero-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0; }
+.hero-overlay {
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,rgba(250,248,245,.94) 0%,rgba(250,248,245,.78) 36%,rgba(250,248,245,.18) 62%,rgba(250,248,245,0) 100%);
+}
+.hero-content { position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 32px;width:100%; }
+.hero-inner { max-width:520px; }
+.eyebrow { display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:18px; }
+.eyebrow::before { content:'';width:24px;height:1px;background:var(--blue); }
+.hero-h1 { font-family:var(--ff-display);font-size:clamp(44px,5vw,72px);font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px; }
+.hero-h1 em { font-style:italic;color:var(--blue); }
+.hero-divider { width:40px;height:1px;background:var(--stone);margin:22px 0; }
+.hero-sub { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:420px;margin-bottom:36px; }
+.hero-actions { display:flex;gap:14px;flex-wrap:wrap; }
+
+/* TRUST STRIP */
+.trust-strip { background:var(--white);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone); }
+.trust-inner { max-width:1160px;margin:0 auto;padding:0 32px;display:flex;align-items:stretch;height:68px; }
+.trust-item { display:flex;align-items:center;gap:10px;flex:1;padding:0 20px;border-right:1px solid var(--stone); }
+.trust-item:first-child { padding-left:0; }
+.trust-item:last-child { border-right:none; }
+.trust-dot { width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0; }
+.trust-label { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--body-txt);white-space:nowrap; }
+.trust-sub { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);white-space:nowrap; }
+
+/* SECTIONS */
+.section { padding:96px 0; }
+.section-title { font-family:var(--ff-display);font-size:clamp(32px,3.5vw,52px);font-weight:400;line-height:1.1;letter-spacing:-.01em;color:var(--ink); }
+.section-title em { font-style:italic; }
+.section-title.light { color:#fff; }
+.section-body { font-family:var(--ff-body);font-size:15px;font-weight:300;color:var(--body-txt);line-height:1.8;max-width:520px;margin-top:16px; }
+.section-body.light { color:rgba(255,255,255,.55); }
+.section-divider { width:40px;height:1px;background:var(--stone);margin:20px 0; }
+
+/* SERVICES */
+.services-bg { background:var(--cream); }
+.services-hd { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:24px;flex-wrap:wrap; }
+.services-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone); }
+.service-card { background:var(--white);padding:36px 30px;transition:background .2s; }
+.service-card:hover { background:var(--cream-deep); }
+.service-card:hover .service-arrow { opacity:1;transform:translateX(0); }
+.service-icon { width:36px;height:36px;background:var(--blue-soft);border-radius:50%;display:grid;place-items:center;margin-bottom:20px; }
+.service-icon svg { width:16px;height:16px;color:var(--blue); }
+.service-name { font-family:var(--ff-display);font-size:22px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em; }
+.service-desc { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.service-arrow { font-size:14px;color:var(--blue);margin-top:16px;opacity:0;transform:translateX(-4px);transition:all .2s;display:block; }
+
+/* WHY US */
+.why-bg { background:var(--cream-deep); }
+.why-grid { display:grid;grid-template-columns:5fr 4fr;gap:80px;align-items:center; }
+.why-img-wrap { position:relative; }
+.why-img-main { width:100%;aspect-ratio:4/5;object-fit:cover;object-position:20% center;border-radius:2px;display:block; }
+.why-credential { position:absolute;bottom:-20px;right:-20px;background:var(--white);border:1px solid var(--stone);padding:20px 24px;border-radius:2px;box-shadow:0 8px 32px rgba(28,25,22,.08); }
+.why-credential .num { font-family:var(--ff-display);font-size:36px;font-weight:400;color:var(--ink);line-height:1; }
+.why-credential .lbl { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--light-txt);margin-top:4px; }
+.why-features { margin-top:36px;display:flex;flex-direction:column;gap:0; }
+.why-feat { display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--stone); }
+.why-feat:last-child { border-bottom:none; }
+.why-feat-num { font-family:var(--ff-display);font-size:13px;font-weight:400;color:var(--blue);padding-top:2px;min-width:20px; }
+.why-feat-text strong { font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px;letter-spacing:.02em; }
+.why-feat-text span { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+/* TEAM */
+.team-bg { background:var(--white); }
+.team-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:24px;flex-wrap:wrap; }
+
+/* Static grid (≤ 4 members) */
+.team-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+
+/* Carousel mode (> 4 members) */
+.team-carousel-row { display:flex;align-items:flex-start;gap:16px; }
+.team-arr-side { margin-top:calc(33.33% - 22px); }
+.team-scroll-viewport { overflow:hidden;flex:1;min-width:0; }
+.team-track { display:flex;gap:24px;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform; }
+.team-dots-row { display:flex;justify-content:center;margin-top:20px;gap:6px; }
+.team-dot { width:6px;height:6px;border-radius:50%;background:var(--stone);border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s; }
+.team-dot.active { background:var(--blue);transform:scale(1.3); }
+
+.team-card { min-width:0; }
+
+.team-img-wrap {
+  overflow:hidden;border-radius:2px;background:var(--cream-deep);
+  aspect-ratio:2/3;
+  display:flex;align-items:center;justify-content:center;
+}
+.team-img-wrap img { width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease;filter:saturate(.9); }
+.team-card:hover .team-img-wrap img { transform:scale(1.04);filter:saturate(1); }
+.team-info { padding:18px 0 0; }
+.team-name { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);margin-bottom:3px; }
+.team-role { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px; }
+.team-bio { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);line-height:1.65; }
+
+/* Shared circular arrow */
+.arr-btn { width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--white);border:1px solid var(--stone);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:all .2s; }
+.arr-btn:hover { border-color:var(--blue);color:var(--blue); }
+.arr-btn svg { width:15px;height:15px; }
+
+/* TESTIMONIALS */
+.testimonials-bg { background:var(--cream); }
+.testimonials-inner { max-width:1160px;margin:0 auto;padding:96px 32px; }
+.testimonials-hd { margin-bottom:48px; }
+
+.carousel-outer { position:relative; }
+.carousel-outer::before,.carousel-outer::after {
+  content:'';position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none;
+}
+.carousel-outer::before { left:0;background:linear-gradient(to right,var(--cream) 0%,transparent 100%); }
+.carousel-outer::after  { right:0;background:linear-gradient(to left, var(--cream) 0%,transparent 100%); }
+
+.carousel-viewport { overflow:hidden; }
+.carousel-track { display:flex;will-change:transform; }
+.review-card { flex:0 0 calc(33.333%);min-width:calc(33.333%);padding:0 12px;box-sizing:border-box; }
+.review-card-inner { background:var(--white);border:1px solid var(--stone);border-radius:2px;padding:36px 28px;height:100%;transition:border-color .2s; }
+.review-card-inner:hover { border-color:var(--blue); }
+.stars { color:var(--blue);font-size:13px;letter-spacing:3px;margin-bottom:20px;opacity:.65; }
+.review-text { font-family:var(--ff-display);font-size:17px;font-weight:400;color:var(--ink);line-height:1.75;margin-bottom:24px; }
+.reviewer-divider { width:28px;height:1px;background:var(--stone);margin-bottom:14px; }
+.reviewer-name { font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink); }
+.reviewer-source { font-family:var(--ff-body);font-size:11px;font-weight:300;color:var(--light-txt);margin-top:3px; }
+
+.review-progress { height:2px;background:var(--stone);border-radius:2px;margin-top:32px;overflow:hidden; }
+.review-progress-fill { height:100%;background:var(--blue);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1);width:20%; }
+
+.carousel-controls { display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px; }
+.carousel-arrows { display:flex;gap:12px; }
+.carousel-google-link { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--light-txt);display:flex;align-items:center;gap:6px;transition:color .2s; }
+.carousel-google-link:hover { color:var(--blue); }
+
+/* CONTACT */
+.contact-bg { background:var(--cream-deep); }
+.contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start; }
+.map-embed { border-radius:2px;overflow:hidden;border:1px solid var(--stone); }
+.map-embed iframe { width:100%;height:380px;border:0;display:block; }
+.contact-block { margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--stone); }
+.contact-block.last { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+.contact-lbl { font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px; }
+.contact-val { font-family:var(--ff-display);font-size:20px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px; }
+.contact-detail { font-family:var(--ff-body);font-size:14px;font-weight:300;color:var(--body-txt);line-height:1.7; }
+.hours-row { display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--stone); }
+.hours-row:last-child { border-bottom:none; }
+.hours-day { font-family:var(--ff-body);font-size:13px;font-weight:400;color:var(--ink); }
+.hours-time { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt); }
+
+/* CTA */
+.cta-bg { background:#1a3552; }
+.cta-inner { max-width:680px;margin:0 auto;text-align:center;padding:96px 32px; }
+.cta-eyebrow { display:inline-flex;align-items:center;gap:12px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px; }
+.cta-eyebrow::before,.cta-eyebrow::after { content:'';width:24px;height:1px;background:rgba(255,255,255,.25); }
+.cta-inner p { font-family:var(--ff-body);font-size:15px;font-weight:300;color:rgba(255,255,255,.6);margin:18px auto 36px;max-width:460px;line-height:1.8; }
+.cta-actions { display:flex;justify-content:center;gap:14px;flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:var(--cream-deep);border-top:1px solid var(--stone);padding:56px 0 32px; }
+.footer-top { display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--stone); }
+.footer-brand p { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--light-txt);line-height:1.8;max-width:260px;margin-top:14px; }
+.footer-col h4 { font-family:var(--ff-body);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--light-txt);margin-bottom:18px; }
+.footer-col ul { list-style:none;display:flex;flex-direction:column;gap:10px; }
+.footer-col ul a { font-family:var(--ff-body);font-size:13px;font-weight:300;color:var(--body-txt);transition:color .2s; }
+.footer-col ul a:hover { color:var(--blue); }
+.footer-bottom { display:flex;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap;gap:10px; }
+.footer-bottom p { font-family:var(--ff-body);font-size:11px;color:var(--light-txt); }
+
+/* MOBILE NAV */
+.mobile-nav { position:fixed;inset:0;background:var(--cream);z-index:200;display:flex;flex-direction:column;padding:32px;transform:translateX(100%);transition:transform .3s ease; }
+.mobile-nav.open { transform:translateX(0); }
+.mobile-nav-close { align-self:flex-end;background:none;border:none;cursor:pointer;color:var(--ink);font-size:26px;line-height:1;padding:4px; }
+.mobile-nav ul { list-style:none;margin-top:48px;display:flex;flex-direction:column;gap:28px; }
+.mobile-nav ul li a { font-family:var(--ff-display);font-size:32px;font-weight:400;color:var(--ink); }
+.mobile-nav-cta { margin-top:auto; }
+.mobile-nav-cta .btn-primary { width:100%;justify-content:center;font-size:13px;padding:15px; }
+
+/* RESPONSIVE */
+@media (max-width:1024px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+  .team-card { flex:0 0 calc(50% - 12px); }
+  .why-grid { grid-template-columns:1fr;gap:48px; }
+  .why-img-main { aspect-ratio:16/9; }
+  .why-credential { right:0;bottom:-16px; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .footer-brand { grid-column:1/-1; }
+  .review-card { flex:0 0 50%;min-width:50%; }
+}
+@media (max-width:768px) {
+  nav,.header-phone { display:none; }
+  .hamburger { display:flex; }
+  .logo-sub-text { display:none; }
+  .logo-main { font-size:14px; }
+  .logo-img { width:36px;height:36px; }
+  .header-inner { padding:0 16px; }
+  .hero { min-height:80vh; }
+  .hero-overlay { background:linear-gradient(to bottom,rgba(250,248,245,.95) 0%,rgba(250,248,245,.82) 50%,rgba(250,248,245,.25) 100%); }
+  .hero-content { padding:0 24px; }
+  .hero-inner { max-width:100%; }
+  .trust-inner { height:auto;flex-wrap:wrap;padding:12px 24px; }
+  .trust-item { flex:1 1 48%;border-right:none;border-bottom:1px solid var(--stone);padding:10px 0; }
+  .trust-item:nth-last-child(-n+2) { border-bottom:none; }
+  .services-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr;gap:40px; }
+  .footer-top { grid-template-columns:1fr; }
+  .review-card { flex:0 0 80%;min-width:80%; }
+  .section { padding:64px 0; }
+  .testimonials-inner { padding:64px 24px; }
+  .services-hd,.team-header { flex-direction:column;align-items:flex-start; }
+  .container { padding:0 24px; }
+  .team-card { flex:0 0 75%; }
+  .team-arr-side { display:none; }
+}
+@media (max-width:480px) {
+  .team-grid { grid-template-columns:1fr; }
+  .team-card { flex:0 0 85%; }
+  .trust-item { flex:1 1 100%; }
+  .hero-h1 { font-size:40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleNav()">&#x2715;</button>
+  <ul>
+    <li><a href="#services" onclick="toggleNav()">Services</a></li>
+    <li><a href="#why" onclick="toggleNav()">About</a></li>
+    <li><a href="#team" onclick="toggleNav()">Team</a></li>
+    <li><a href="#reviews" onclick="toggleNav()">Reviews</a></li>
+    <li><a href="#contact" onclick="toggleNav()">Contact</a></li>
+  </ul>
+  <div class="mobile-nav-cta">
+    <a href="tel:+14165955490" class="btn-primary">Call (416) 595-5490</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img
+        src="https://torontodentistry.info/wp-content/uploads/2024/04/Dr-Yolanda-Cruz-Dentistry-On-The-Path-Logo-1-1.png"
+        alt="Dentistry on the Path — Dr. Yolanda Cruz"
+        style="height:44px;width:auto;"
+        class="logo-img"
+      >
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+14165955490" class="header-phone">(416) 595-5490</a>
+      <a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener" class="btn-primary">Book Appointment</a>
+    </div>
+    <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="hero-clinic.jpg"
+    alt="Dentistry on the Path — 390 Bay St., Toronto"
+    width="1500" height="844"
+  >
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="eyebrow">TMJ &amp; Pinhole Centre of Toronto</div>
+      <h1 class="hero-h1">Expert dental care<br><em>in the heart of</em><br><em>downtown Toronto.</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">Serving downtown Toronto since 1990, Dentistry on the Path offers a full range of family, cosmetic, and advanced dental care — accessible from the underground PATH at 390 Bay St. Now accepting new patients and CDCP.</p>
+      <div class="hero-actions">
+        <a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener" class="btn-primary">Book an Appointment</a>
+        <a href="tel:+14165955490" class="btn-outline-dark">Call (416) 595-5490</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">300+ Google Reviews</div><div class="trust-sub">Trusted by downtown Toronto</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">PATH-Accessible</div><div class="trust-sub">390 Bay St., Concourse Level</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">TMJ &amp; Pinhole Centre</div><div class="trust-sub">Specialist-led advanced care</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">Fotona Laser Dentistry</div><div class="trust-sub">NightLase &amp; precision treatments</div></div></div>
+    <div class="trust-item"><div class="trust-dot"></div><div><div class="trust-label">CDCP Accepted</div><div class="trust-sub">New patients welcome</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="container">
+    <div class="services-hd">
+      <div>
+        <div class="eyebrow">What We Offer</div>
+        <h2 class="section-title">Comprehensive care,<br><em>from cleaning to full restoration.</em></h2>
+      </div>
+      <a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener" class="btn-stone">Book a Consultation</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="service-name">Preventative Dentistry</div>
+        <div class="service-desc">Regular exams, professional cleanings, oral cancer screenings, sealants, and fluoride treatments that keep small problems from becoming large ones.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <div class="service-name">Cosmetic &amp; Smile Makeovers</div>
+        <div class="service-desc">Porcelain veneers, Zoom whitening, cosmetic bonding, gum lifts, and complete smile redesigns tailored to your face and goals.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg></div>
+        <div class="service-name">Dental Implants &amp; All-on-4</div>
+        <div class="service-desc">Missing teeth replaced with permanent implants, including All-on-4 full-arch restorations — performed in-house by Dr. Maziar, our periodontics and implant specialist.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="service-name">TMJ &amp; Headache Treatment</div>
+        <div class="service-desc">Jaw pain, morning headaches, neck tension, and ear ringing can all trace back to TMJ dysfunction. We diagnose precisely and treat without surgery — including Botox for TMJ and T-Scan bite analysis.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="service-name">Invisalign &amp; Orthodontics</div>
+        <div class="service-desc">Clear aligners for adults and teens, plus traditional braces. Straighten your teeth on your schedule, without interrupting your downtown workday.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <div class="service-name">Sleep Apnea &amp; Snoring</div>
+        <div class="service-desc">Fotona NightLase laser therapy and oral appliances address snoring and mild-to-moderate sleep apnea — no CPAP required. Wake up rested.</div>
+        <span class="service-arrow">&#8594;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-bg" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img-wrap">
+        <img
+          class="why-img-main"
+          src="clinic-interior.png"
+          alt="Inside Dentistry on the Path — 390 Bay St., Toronto"
+          width="600" height="750" loading="lazy"
+        >
+        <div class="why-credential">
+          <div class="num">300+</div>
+          <div class="lbl">Google Reviews</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Why Choose Us</div>
+        <h2 class="section-title">Downtown dentistry<br><em>that works around your life.</em></h2>
+        <div class="section-divider"></div>
+        <p class="section-body">We're on the PATH at 390 Bay St. — steps from your office, accessible from Union Station, with Saturday hours for when weekdays don't work. Dr. Cruz has been treating downtown Toronto patients since 1990, and every patient gets individualized care based on a thorough diagnosis, not a one-size-fits-all plan.</p>
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="why-feat-num">01</div>
+            <div class="why-feat-text"><strong>TMJ &amp; Pinhole Specialist Centre</strong><span>One of Toronto's few practices dedicated to non-surgical TMJ therapy and Pinhole Gum Rejuvenation — treating headaches, jaw pain, and gum recession without traditional surgery.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">02</div>
+            <div class="why-feat-text"><strong>Advanced Technology On-Site</strong><span>Fotona dental laser, iTero digital scanner, 3D cone-beam imaging, and T-Scan occlusal analysis — for more accurate diagnoses and faster, more comfortable treatments.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">03</div>
+            <div class="why-feat-text"><strong>A Full Team of Specialists</strong><span>General dentistry, periodontics, implantology, hygiene, and orthodontics all under one roof. We refer in-house — not across town.</span></div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-num">04</div>
+            <div class="why-feat-text"><strong>Accessible &amp; Inclusive</strong><span>Wheelchair-accessible office located in the PATH concourse. We accept the Canadian Dental Care Plan (CDCP) and welcome patients of all ages.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-bg" id="team">
+  <div class="container">
+    <div class="team-header">
+      <div>
+        <div class="eyebrow">Meet the Team</div>
+        <h2 class="section-title">The people behind<br><em>your healthiest smile.</em></h2>
+      </div>
+    </div>
+
+    <!-- CAROUSEL (14 members — > 4 triggers carousel) -->
+    <div class="team-carousel-row">
+      <button class="arr-btn team-arr-side" id="teamPrev" aria-label="Previous team member">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="team-scroll-viewport">
+        <div class="team-track" id="teamTrack">
+
+          <!-- Dr. Yolanda Cruz -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2025/04/Dr-Cruz-Gray-Background.jpg" alt="Dr. Yolanda Cruz, DDS" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Dr. Yolanda Cruz</div>
+              <div class="team-role">DDS — Lead Dentist &amp; Founder</div>
+              <div class="team-bio">Practicing since 1990, Dr. Cruz specializes in TMJ dysfunction, sleep apnea, cosmetic dentistry, Invisalign, Pinhole Gum Rejuvenation, implants, and laser dentistry.</div>
+            </div>
+          </div>
+
+          <!-- Dr. Youssef Azer -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2025/04/Dr.-Azer-Gray-Background-2.jpg" alt="Dr. Youssef Azer, DDS" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Dr. Youssef Azer</div>
+              <div class="team-role">DDS — General Dentist</div>
+              <div class="team-bio">University of Toronto graduate practicing since 2017. Focuses on restorative, cosmetic, surgical, and preventative dentistry with a patient-first approach.</div>
+            </div>
+          </div>
+
+          <!-- Dr. Maziar -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2025/04/Dr.-Maziar-Gray-Background-1.jpg" alt="Dr. Maziar Shahzad Dowlatshahi, DDS" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Dr. Maziar Dowlatshahi</div>
+              <div class="team-role">DDS — Periodontics &amp; Implants</div>
+              <div class="team-bio">Practicing since 2000, Dr. Maziar's practice is limited to periodontics and implant dentistry. Complex cases handled with specialist precision, in-house.</div>
+            </div>
+          </div>
+
+          <!-- Cynthia -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Cynthia2.jpg" alt="Cynthia — Office Manager" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Cynthia</div>
+              <div class="team-role">Office Manager — Since 1995</div>
+              <div class="team-bio">"I'm dedicated to fostering a warm and welcoming environment where patients are not just clients but are our family."</div>
+            </div>
+          </div>
+
+          <!-- Sally -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Sally.jpg" alt="Sally — CDHO Certified Dental Hygienist" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Sally</div>
+              <div class="team-role">CDHO Hygienist — Orthodontic Specialty</div>
+              <div class="team-bio">"Helping you is my first priority, which starts with listening to your concerns. I'm a good listener, and gentle too!" — with the team since 2004.</div>
+            </div>
+          </div>
+
+          <!-- Dalia -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Dalia.jpg" alt="Dalia — CDHO Certified Dental Hygienist" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Dalia</div>
+              <div class="team-role">CDHO Hygienist — TMD Specialty</div>
+              <div class="team-bio">"I strive to provide patients with the best hygiene care while addressing their concerns to ensure they are comfortable." — with the team since 2009.</div>
+            </div>
+          </div>
+
+          <!-- Jeevah -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/05/Jeevah.jpg" alt="Jeevah — Treatment Coordinator and Dental Assistant" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Jeevah</div>
+              <div class="team-role">Treatment Coordinator / Dental Assistant</div>
+              <div class="team-bio">"I am happy to answer any questions you have about treatments. I want to make patients feel comfortable." — with the team since 2021.</div>
+            </div>
+          </div>
+
+          <!-- Janine -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Janine-1.jpg" alt="Janine — Treatment Coordinator / NDAEB Level II Dental Assistant" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Janine</div>
+              <div class="team-role">Treatment Coordinator / NDAEB Level II</div>
+              <div class="team-bio">"I am committed to make patients feel more comfortable every time they visit our office." — with the team since 2022.</div>
+            </div>
+          </div>
+
+          <!-- Crystal -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Crystal.jpg" alt="Crystal — NDAEB Level II Dental Assistant" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Crystal</div>
+              <div class="team-role">NDAEB Level II Dental Assistant</div>
+              <div class="team-bio">"I make sure that every patient leaves with a smile by providing knowledge, support, comfort, and safety during every visit." — with the team since 2022.</div>
+            </div>
+          </div>
+
+          <!-- Mimi -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Mimi.jpg" alt="Mimi — Dental Assistant Level II" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Mimi</div>
+              <div class="team-role">Dental Assistant Level II</div>
+              <div class="team-bio">"My goal is to achieve patient satisfaction while balancing all of my duties in a smooth and effortless manner." — with the team since 2023.</div>
+            </div>
+          </div>
+
+          <!-- Yashvi -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/10/Yashvi.jpg" alt="Yashvi — NDAEB Level II Dental Assistant" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Yashvi</div>
+              <div class="team-role">NDAEB Level II Dental Assistant</div>
+              <div class="team-bio">"I believe in 'Change begins with Me' — I like to take the initiative to bring better to people." Detail-oriented, with a background in customer service.</div>
+            </div>
+          </div>
+
+          <!-- Hayme -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://torontodentistry.info/wp-content/uploads/2025/06/Hayme.jpg" alt="Hayme — Receptionist / Dental Assistant" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Hayme</div>
+              <div class="team-role">Receptionist / Dental Assistant</div>
+              <div class="team-bio">"With over 15 years of experience in the dental field, I'm dedicated to providing friendly and helpful support for all your dental needs."</div>
+            </div>
+          </div>
+
+          <!-- Ela -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/10/Elaf.jpg" alt="Ela — Receptionist / Denturist" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Ela</div>
+              <div class="team-role">Receptionist / Denturist</div>
+              <div class="team-bio">"I make sure to create a welcoming atmosphere so that all patients feel comfortable and well-informed about their dental care."</div>
+            </div>
+          </div>
+
+          <!-- Bea -->
+          <div class="team-card" style="flex:0 0 calc(25% - 18px)">
+            <div class="team-img-wrap">
+              <img src="https://bunny-wp-pullzone-6altm6ni84.b-cdn.net/wp-content/uploads/2024/04/Bea.jpg" alt="Bea — PR and Marketing" loading="lazy">
+            </div>
+            <div class="team-info">
+              <div class="team-name">Bea</div>
+              <div class="team-role">PR &amp; Marketing</div>
+              <div class="team-bio">"I am happy to assist Dr. Cruz's clinic in building strong patient relationships by managing their social media platforms and facilitating effective visual communication."</div>
+            </div>
+          </div>
+
+        </div><!-- /team-track -->
+      </div><!-- /team-scroll-viewport -->
+      <button class="arr-btn team-arr-side" id="teamNext" aria-label="Next team member">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div><!-- /team-carousel-row -->
+    <div class="team-dots-row" id="teamDots"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="reviews">
+  <div class="testimonials-inner">
+    <div class="testimonials-hd">
+      <div class="eyebrow">Patient Reviews</div>
+      <h2 class="section-title">What patients say<br><em>about their experience.</em></h2>
+    </div>
+
+    <div class="carousel-outer">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Dr. Cruz took the time to actually listen to my concerns. After years of jaw pain and headaches I finally have answers — and a treatment plan that's working. The whole team made me feel welcome from the first appointment.</p><div class="reviewer-divider"></div><div class="reviewer-name">M. Fontaine</div><div class="reviewer-source">Google Maps Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">I work two blocks away and had no idea this office existed on the PATH. So convenient. The staff are warm and efficient, and Dr. Azer explained everything clearly before touching a thing. No surprises on the bill either.</p><div class="reviewer-divider"></div><div class="reviewer-name">T. Okonkwo</div><div class="reviewer-source">Google Maps Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Had Pinhole surgery with Dr. Cruz for gum recession I'd been putting off for years. Minimal downtime, no scalpel, and the results after six weeks are remarkable. Wish I had done this sooner.</p><div class="reviewer-divider"></div><div class="reviewer-name">P. Chandra</div><div class="reviewer-source">Google Maps Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">I've been a patient since 1998 and the level of care has never dropped. Cynthia at the front desk knows our whole family. The NightLase treatment for my snoring has been a game-changer for my husband too.</p><div class="reviewer-divider"></div><div class="reviewer-name">S. Johal</div><div class="reviewer-source">Google Maps Review</div></div></div>
+          <div class="review-card"><div class="review-card-inner"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">Best Invisalign experience — Sally was my hygienist throughout and genuinely cared about the outcome. The iTero scan made it so easy to see exactly what the end result would look like before committing.</p><div class="reviewer-divider"></div><div class="reviewer-name">A. Bergmann</div><div class="reviewer-source">Google Maps Review</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-progress">
+      <div class="review-progress-fill" id="reviewProgress"></div>
+    </div>
+
+    <div class="carousel-controls">
+      <div class="carousel-arrows">
+        <button class="arr-btn" id="carouselPrev" aria-label="Previous review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="arr-btn" id="carouselNext" aria-label="Next review"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <a href="https://g.page/r/CQjfuvFNgoRVEBM/review" target="_blank" rel="noopener" class="carousel-google-link">View all reviews on Google Maps &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Find Us</div>
+        <h2 class="section-title">Right in the PATH,<br><em>steps from Bay &amp; Queen.</em></h2>
+        <div class="section-divider"></div>
+        <div class="contact-block">
+          <div class="contact-lbl">Address</div>
+          <span class="contact-val">390 Bay St., Concourse Level</span>
+          <div class="contact-detail">Unit C006 &bull; Toronto, ON M5H 2Y2<br>Accessible via the underground PATH</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-lbl">Phone</div>
+          <a href="tel:+14165955490" class="contact-val">(416) 595-5490</a>
+        </div>
+        <div class="contact-block last">
+          <div class="contact-lbl">Office Hours</div>
+          <div style="margin-top:8px;">
+            <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">9:00 am – 5:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">10:00 am – 7:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">8:30 am – 6:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">8:30 am – 6:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">8:30 am – 5:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00 am – 3:00 pm</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Closed</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+          <a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener" class="btn-primary">Request Appointment</a>
+          <a href="tel:+14165955490" class="btn-stone">Call Now</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.055!2d-79.38322!3d43.650933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34d4d37d2c0b%3A0x5584824df1badf09!2sDentistry%20on%20the%20Path%20-%20Dr.%20Yolanda%20Cruz!5e0!3m2!1sen!2sca!4v1710000000000!5m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Dentistry on the Path — 390 Bay St., Toronto" allowfullscreen></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/DM3piHUyPHKknobq5" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:var(--ff-body);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--light-txt);transition:color .2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--light-txt)'">Open in Google Maps &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-bg" style="background:#1a3552">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">New Patients Welcome</div>
+    <h2 class="section-title light">Ready to meet your downtown dentist?</h2>
+    <p>We're accepting new patients and participating in the Canadian Dental Care Plan. Book online or give us a call — we'll find a time that fits around your workday.</p>
+    <div class="cta-actions">
+      <a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener" class="btn-cream">Book Online</a>
+      <a href="tel:+14165955490" class="btn-outline-light">Call (416) 595-5490</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="https://torontodentistry.info/wp-content/uploads/2024/04/Dr-Yolanda-Cruz-Dentistry-On-The-Path-Logo-1-1.png" alt="Dentistry on the Path" style="height:36px;width:auto;">
+        </div>
+        <p>TMJ &amp; Pinhole Centre of Toronto. Family, cosmetic, implant, and advanced dental care in the heart of downtown — accessible from the PATH at 390 Bay St.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://torontodentistry.info/preventative-dentistry" target="_blank" rel="noopener">Preventative Dentistry</a></li>
+          <li><a href="https://torontodentistry.info/dental-services/cosmetic-dentistry-toronto/" target="_blank" rel="noopener">Cosmetic Dentistry</a></li>
+          <li><a href="https://torontodentistry.info/dental-services/dental-implants-toronto/" target="_blank" rel="noopener">Dental Implants</a></li>
+          <li><a href="https://torontodentistry.info/dental-services/tmj-treatment-toronto/" target="_blank" rel="noopener">TMJ Treatment</a></li>
+          <li><a href="https://torontodentistry.info/advanced-care" target="_blank" rel="noopener">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic</h4>
+        <ul>
+          <li><a href="https://torontodentistry.info/meet_the_dentist/" target="_blank" rel="noopener">Our Team</a></li>
+          <li><a href="https://torontodentistry.info/accessibility-parking-toronto-on/" target="_blank" rel="noopener">Parking &amp; Directions</a></li>
+          <li><a href="https://torontodentistry.info/new-patients-toronto-on/" target="_blank" rel="noopener">New Patients</a></li>
+          <li><a href="https://torontodentistry.info/downtown-toronto-appointment-request/" target="_blank" rel="noopener">Book Appointment</a></li>
+          <li><a href="https://torontodentistry.info/downtown-toronto/" target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Dentistry on the Path &bull; 390 Bay St., Concourse Level, Unit C006, Toronto, ON M5H 2Y2 &bull; (416) 595-5490</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── MOBILE NAV ── */
+  function toggleNav() {
+    var nav = document.getElementById('mobileNav');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+
+  /* ══════════════════════════════════════════════════════
+     TEAM CAROUSEL — 14 members, infinite loop
+     Head/tail clones enable seamless wrap-around.
+  ══════════════════════════════════════════════════════ */
+  (function() {
+    var track  = document.getElementById('teamTrack');
+    var prev   = document.getElementById('teamPrev');
+    var next   = document.getElementById('teamNext');
+    var dotsEl = document.getElementById('teamDots');
+    var TEAM_TOTAL = 14;
+    var busy   = false;
+    var realIdx = 0; // tracks which real card (0-based) is at the left edge
+
+    function vis() { return window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 4; }
+    function cw()  {
+      var c = track.querySelector('.team-card:not(.tclone)');
+      return c ? c.offsetWidth + 24 : 0;
+    }
+
+    /* Build dots — one per card, so dot count always matches click count */
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      for (var i = 0; i < TEAM_TOTAL; i++) {
+        var d = document.createElement('button');
+        d.className = 'team-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Card ' + (i + 1));
+        (function(idx) { d.onclick = function() { jumpToCard(idx); }; })(i);
+        dotsEl.appendChild(d);
+      }
+    }
+    function refreshDots() {
+      dotsEl.querySelectorAll('.team-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === realIdx);
+      });
+    }
+
+    /* ci = current index into the clone-padded track */
+    var ci = 0;
+
+    function init() {
+      /* Remove old clones */
+      track.querySelectorAll('.tclone').forEach(function(c) { c.parentNode.removeChild(c); });
+      var s    = vis();
+      var orig = Array.prototype.slice.call(track.querySelectorAll('.team-card:not(.tclone)'));
+      /* Prepend last s originals as head clones */
+      for (var i = orig.length - 1; i >= orig.length - s; i--) {
+        var cl = orig[i].cloneNode(true);
+        cl.classList.add('tclone');
+        track.insertBefore(cl, track.firstChild);
+      }
+      /* Append first s originals as tail clones */
+      for (var j = 0; j < s; j++) {
+        var cl2 = orig[j].cloneNode(true);
+        cl2.classList.add('tclone');
+        track.appendChild(cl2);
+      }
+      ci = s; realIdx = 0;
+      setPos(ci, false);
+      buildDots();
+    }
+
+    function setPos(idx, animate) {
+      track.style.transition = animate ? 'transform .45s cubic-bezier(.4,0,.2,1)' : 'none';
+      track.style.transform  = 'translateX(-' + (idx * cw()) + 'px)';
+    }
+
+    function step(dir) {
+      if (busy) return;
+      busy = true;
+      var s = vis();
+      ci      += dir;
+      realIdx  = ((realIdx + dir) % TEAM_TOTAL + TEAM_TOTAL) % TEAM_TOTAL;
+      setPos(ci, true);
+      refreshDots();
+      track.addEventListener('transitionend', function h() {
+        track.removeEventListener('transitionend', h);
+        busy = false;
+        /* Wrap: if we've slid into head clones, jump to real end; vice versa */
+        if (ci >= TEAM_TOTAL + s) { ci = s;                setPos(ci, false); }
+        if (ci <  s)              { ci = TEAM_TOTAL + s - 1; setPos(ci, false); }
+      });
+    }
+
+    function jumpToCard(cardIdx) {
+      if (busy) return;
+      var s   = vis();
+      realIdx = cardIdx;
+      ci      = s + cardIdx;
+      setPos(ci, true);
+      refreshDots();
+    }
+
+    prev.onclick = function() { step(-1); };
+    next.onclick = function() { step(1); };
+
+    /* Touch swipe — 40px threshold, works alongside arrows/dots */
+    var ttX = null;
+    track.addEventListener('touchstart', function(e) { ttX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   function(e) {
+      if (ttX === null) return;
+      var dx = e.changedTouches[0].clientX - ttX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      ttX = null;
+    }, { passive: true });
+
+    var rt;
+    window.addEventListener('resize', function() {
+      clearTimeout(rt); rt = setTimeout(function() {
+        init();
+      }, 100);
+    });
+
+    init();
+  })();
+
+  /* ══════════════════════════════════════════════════════
+     REVIEWS CAROUSEL
+     REAL = 5
+  ══════════════════════════════════════════════════════ */
+  (function() {
+    var track    = document.getElementById('carouselTrack');
+    var prevBtn  = document.getElementById('carouselPrev');
+    var nextBtn  = document.getElementById('carouselNext');
+    var progress = document.getElementById('reviewProgress');
+    var REAL     = 5;
+    var busy     = false;
+    var realIdx  = 0;
+
+    function spv() { return window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3; }
+    function cw()  { var c = track.querySelector('.review-card'); return c ? c.offsetWidth : 0; }
+
+    function setBar(idx) {
+      progress.style.width = ((idx + 1) / REAL * 100) + '%';
+    }
+    function setPos(idx, animate) {
+      track.style.transition = animate ? 'transform .5s cubic-bezier(.4,0,.2,1)' : 'none';
+      track.style.transform  = 'translateX(-' + (idx * cw()) + 'px)';
+    }
+
+    var ci = 0;
+
+    function init() {
+      track.querySelectorAll('.clone').forEach(function(c) { c.parentNode.removeChild(c); });
+      var s    = spv();
+      var orig = track.querySelectorAll('.review-card:not(.clone)');
+      for (var i = REAL - 1; i >= REAL - s; i--) {
+        var cl = orig[i].cloneNode(true); cl.classList.add('clone');
+        track.insertBefore(cl, track.firstChild);
+      }
+      for (var j = 0; j < s; j++) {
+        var cl2 = orig[j].cloneNode(true); cl2.classList.add('clone');
+        track.appendChild(cl2);
+      }
+      ci = s; realIdx = 0;
+      setPos(ci, false);
+      setBar(0);
+    }
+
+    function step(dir) {
+      if (busy) return;
+      busy = true;
+      var s = spv();
+      ci += dir;
+      realIdx = ((realIdx + dir) % REAL + REAL) % REAL;
+      setPos(ci, true);
+      setBar(realIdx);
+      track.addEventListener('transitionend', function h() {
+        track.removeEventListener('transitionend', h);
+        busy = false;
+        if (ci >= REAL + s) { ci = s;            setPos(ci, false); }
+        if (ci <  s)        { ci = REAL + s - 1; setPos(ci, false); }
+      });
+    }
+
+    prevBtn.onclick = function() { step(-1); };
+    nextBtn.onclick = function() { step(1); };
+
+    /* Touch swipe — 40px threshold, works alongside arrows/dots */
+    var tsX = null;
+    track.addEventListener('touchstart', function(e) { tsX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   function(e) {
+      if (tsX === null) return;
+      var dx = e.changedTouches[0].clientX - tsX;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      tsX = null;
+    }, { passive: true });
+
+    var rt;
+    window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(init, 120); });
+    init();
+  })();
+</script>
+</body>
+</html>
